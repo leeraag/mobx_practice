@@ -1,10 +1,14 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import reactLogo from './assets/react.svg';
+import viteLogo from '/vite.svg';
+import { Button, Flex, Typography } from 'antd';
+import counterStore from './store/counter.store';
+import { observer } from 'mobx-react-lite';
+import './App.css';
 
-function App() {
-  const [count, setCount] = useState(0)
+const { Title } = Typography;
+
+const App = observer(() => {
+  const { count, increment, decrement, total, savedCount, saveCount, removeSavedCount } = counterStore;
 
   return (
     <>
@@ -17,19 +21,23 @@ function App() {
         </a>
       </div>
       <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <Flex gap="middle" vertical>
+        <Title level={2}>Результат: {count}</Title>
+        <Flex gap="middle" justify="center">
+          <Button onClick={() => increment(3)}>increment</Button>
+          <Button onClick={() => decrement(2)}>decrement</Button>
+        </Flex>
+        <Title level={2}>Сохраненное число: {savedCount}</Title>
+        <Button block onClick={saveCount}>
+          Добавить число
+        </Button>
+        <Button type="primary" block onClick={removeSavedCount}>
+          Очистить  число
+        </Button>
+        <Title level={2}>Итоговое число: {total}</Title>
+      </Flex>
     </>
   )
-}
+});
 
-export default App
+export default App;
