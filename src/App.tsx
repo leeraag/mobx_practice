@@ -1,14 +1,22 @@
+import { useEffect } from 'react';
 import reactLogo from './assets/react.svg';
 import viteLogo from '/vite.svg';
-import { Button, Flex, Typography } from 'antd';
+import { Button, Flex, List, Spin, Typography } from 'antd';
 import counterStore from './store/counter.store';
 import { observer } from 'mobx-react-lite';
 import './App.css';
+import todosStore from './store/todos.store';
+
 
 const { Title } = Typography;
 
 const App = observer(() => {
   const { count, increment, decrement, total, savedCount, saveCount, removeSavedCount } = counterStore;
+  const { todos, isLoading, getAllTodos } = todosStore;
+
+  useEffect(() => {
+    getAllTodos()
+  }, []);
 
   return (
     <>
@@ -35,6 +43,19 @@ const App = observer(() => {
           Очистить  число
         </Button>
         <Title level={2}>Итоговое число: {total}</Title>
+        {
+          !isLoading ? (
+            <List
+              bordered
+              dataSource={todos}
+              renderItem={(todo) => (
+                <List.Item>
+                  <Typography.Text>{todo.todo} - {todo.completed ? "Выполнено" : "В процессе"}</Typography.Text>
+                </List.Item>
+              )}
+            />
+          ) : <Spin />
+        }
       </Flex>
     </>
   )
