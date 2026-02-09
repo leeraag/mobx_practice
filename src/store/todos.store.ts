@@ -90,7 +90,6 @@ class TodosStore {
             currentTodo.completed = !currentTodo.completed
         };
     });
-
 }
 
 export default new TodosStore();

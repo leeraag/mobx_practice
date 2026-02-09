@@ -1,4 +1,4 @@
-import { PlusSquareOutlined, ScheduleOutlined } from "@ant-design/icons";
+import { ClockCircleOutlined, PlusSquareOutlined, ScheduleOutlined } from "@ant-design/icons";
 
 export const NAVIGATION = [
     { 
@@ -10,5 +10,10 @@ export const NAVIGATION = [
         key: "/todos",
         label: "Todos",
         icon: <ScheduleOutlined />, 
+    },
+    { 
+        key: "/pomodoro",
+        label: "Pomodoro",
+        icon: <ClockCircleOutlined />, 
     },
 ];
