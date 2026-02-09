@@ -1,5 +1,6 @@
 import axios from "axios";
 import { action, makeAutoObservable, reaction, when } from "mobx";
+import { makePersistable } from "mobx-persist-store";
 
 interface ITodo {
     id: number;
@@ -14,6 +15,11 @@ class TodosStore {
 
     constructor() {
         makeAutoObservable(this);
+        makePersistable(this, {
+            name: 'TodosStore',
+            properties: ['todos'],
+            storage: window.localStorage 
+        });
 
         reaction(
             () => this.todos.length, // watch after todos length, return walue to watch

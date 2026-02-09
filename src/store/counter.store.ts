@@ -30,7 +30,7 @@ class CounterStore {
         //     total: computed,
         // })
         // automatically watch after changes to avoid writing manually when adding
-        makeAutoObservable(this)
+        makeAutoObservable(this);
     }
     increment = (value: number) => {
         this.count += value;
