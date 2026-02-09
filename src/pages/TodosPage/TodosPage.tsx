@@ -1,36 +1,49 @@
 import { useEffect, type FC } from "react";
 import { observer } from "mobx-react-lite";
-import { Card, Checkbox, Flex, Spin } from "antd";
+import { Button, Card, Col, Row, Spin } from "antd";
+import { CheckOutlined, CloseOutlined, DeleteOutlined } from "@ant-design/icons";
 import { todosStore } from "../../store";
 
 const TodosPage: FC = observer(() => {
-    const { todos, isLoading, getAllTodos } = todosStore;
+    const { todos, isLoading, getAllTodos, deleteTodo, completeTodo } = todosStore;
 
     useEffect(() => {
         getAllTodos()
     }, []);
+
     return (
-        <Flex 
-            gap="middle" 
-            vertical
-        >
+        <Row gutter={[16, 16]}>
             {
                 !isLoading ? (
                     todos.map((todo) => 
-                        <Card 
-                            key={todo.id}
-                            title={todo.todo}
-                            variant="outlined"
-                            hoverable
-                        >
-                            <Checkbox checked={todo.completed}>
+                        <Col span={8}>
+                            <Card 
+                                key={todo.id}
+                                title={todo.todo}
+                                variant="outlined"
+                                hoverable
+                                actions={[
+                                    <Button
+                                        type="text"
+                                        onClick={() => completeTodo(todo.id)}
+                                    >
+                                        {todo.completed ? <CloseOutlined /> : <CheckOutlined /> }
+                                    </Button>,
+                                    <Button
+                                        type="text"
+                                        onClick={() => deleteTodo(todo.id)}
+                                    >
+                                        <DeleteOutlined />
+                                    </Button>
+                                ]}
+                            >
                                 {todo.completed ? "Выполнено" : "В процессе"}
-                            </Checkbox>
-                        </Card>
+                            </Card>
+                        </Col>
                     )
                 ) : <Spin />
             }
-        </Flex>
+        </Row>
 )}
 );
 

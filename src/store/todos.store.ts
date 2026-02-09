@@ -69,6 +69,22 @@ class TodosStore {
         }
     });
 
+    deleteTodo = action((id: number) => {
+        const currentIndex = this.todos.findIndex((todo: ITodo) => todo.id === id);
+
+        if (currentIndex !== -1) {
+          this.todos.splice(currentIndex, 1);
+        };
+    });
+
+    completeTodo = action((id: number) => {
+        const currentTodo = this.todos.find((todo: { id: number; }) => todo.id === id);
+
+        if (currentTodo) {
+            currentTodo.completed = !currentTodo.completed
+        };
+    });
+
 }
 
 export default new TodosStore();
