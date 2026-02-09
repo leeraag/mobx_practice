@@ -19,7 +19,7 @@ class TodosStore {
             () => this.todos.length, // watch after todos length, return walue to watch
             // run every time when value is changing 
             (newLength) => {
-                console.log(`Количество задач изменилось: ${newLength}"`);
+                console.log(`Количество задач изменилось: ${newLength}`);
                 if (newLength > 0) {
                     console.log("Есть задачи");
                 }
